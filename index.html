@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rihlah Initiative Foundation | Restoring Hope</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-blue: #003366;
+            --accent-gold: #D4AF37;
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+            --white: #ffffff;
+            --bg-light: #f9f9f9;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+        }
+
+        /* --- Global Components --- */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #002244;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent-gold);
+            color: var(--white);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-blue);
+            text-align: center;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            background: var(--white);
+            height: 80px;
+            display: flex;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            margin-left: 30px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links li a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,51,102,0.7), rgba(0,51,102,0.7)), 
+                        url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=2070') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .hero-btns .btn {
+            margin: 10px;
+        }
+
+        /* --- About Section --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        /* --- Impact Section --- */
+        .impact {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .impact h2 { color: var(--white); }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 3rem;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        /* --- Programs Section --- */
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .program-card {
+            background: var(--bg-light);
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            transition: var(--transition);
+            border-bottom: 4px solid transparent;
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+            border-bottom: 4px solid var(--accent-gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .program-card i {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+        }
+
+        /* --- Gallery --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            height: 250px;
+            background-color: #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* --- Testimonials --- */
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 40px auto 0;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .testimonial-card p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        /* --- CTA Section --- */
+        .cta-section {
+            background: var(--bg-light);
+            text-align: center;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #001a33;
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .social-links a {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-right: 15px;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            font-size: 0.9rem;
+            color: #bdc3c7;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* Simplified for code length - usually a burger menu here */
+            .about-grid { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 2.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-container">
+            <a href="#" class="logo">RIHLAH INITIATIVE</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#programs">Programs</a></li>
+                <li><a href="#impact">Impact</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#contact" class="btn btn-primary" style="padding: 10px 20px;">Donate</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Restoring Hope.<br>Changing Lives.</h1>
+            <p>Empowering the next generation in Nairobi through education, essential support, and community-driven youth engagement.</p>
+            <div class="hero-btns">
+                <a href="#contact" class="btn btn-primary">Join Us</a>
+                <a href="#programs" class="btn btn-outline">Support a Child</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=1000" alt="Children studying" style="width:100%; border-radius: 15px; box-shadow: 20px 20px 0px var(--accent-gold);">
+                </div>
+                <div class="about-text">
+                    <h2>Our Story</h2>
+                    <p>The Rihlah Initiative Foundation was born out of a simple belief: every child deserves a dignified life and a fair chance at a bright future.</p>
+                    <p>Based in Nairobi, we bridge the gap for vulnerable orphans and youth by providing more than just aid—we provide a pathway to self-reliance through education and mentorship.</p>
+                    <div style="margin-top: 30px;">
+                        <h4 style="color: var(--primary-blue); margin-bottom: 5px;">Mission</h4>
+                        <p>To uplift vulnerable children through basic necessities and quality educational access.</p>
+                        <h4 style="color: var(--primary-blue); margin-bottom: 5px;">Vision</h4>
+                        <p>A society where every young person is empowered to lead and create positive community change.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="impact" class="section-padding impact">
+        <div class="container">
+            <h2>Our Collective Impact</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>500+</h3>
+                    <p>Children Supported</p>
+                </div>
+                <div class="stat-card">
+                    <h3>12</h3>
+                    <p>Schools Reached</p>
+                </div>
+                <div class="stat-card">
+                    <h3>150+</h3>
+                    <p>Active Volunteers</p>
+                </div>
+                <div class="stat-card">
+                    <h3>5k+</h3>
+                    <p>Meals Provided</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="programs" class="section-padding">
+        <div class="container">
+            <h2>What We Do</h2>
+            <div class="programs-grid">
+                <div class="program-card">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <h3>Basic Needs Support</h3>
+                    <p>Providing food, clothing, and hygiene essentials to ensure no child goes without the basics of life.</p>
+                </div>
+                <div class="program-card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Education Support</h3>
+                    <p>From school supplies to tuition sponsorship and mentorship, we make learning accessible for all.</p>
+                </div>
+                <div class="program-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Youth Volunteering</h3>
+                    <p>Mobilizing young Kenyans to give back, fostering a spirit of service and leadership skills.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="section-padding">
+        <div class="container">
+            <h2>Moments of Change</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1542810634-71277d95dcbb?auto=format&fit=crop&q=80&w=800" alt="Gallery 1"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=800" alt="Gallery 2"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1524062731217-64e589293674?auto=format&fit=crop&q=80&w=800" alt="Gallery 3"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&q=80&w=800" alt="Gallery 4"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light">
+        <div class="container">
+            <h2>Voices of the Community</h2>
+            <div class="testimonial-slider">
+                <div class="testimonial-card">
+                    <p>"Rihlah Initiative didn't just give me books; they gave me a mentor who helped me realize my potential as a leader."</p>
+                    <strong>— Samuel, Scholarship Beneficiary</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding cta-section">
+        <div class="container">
+            <h2>Ready to Make a Difference?</h2>
+            <p style="margin-bottom: 30px;">Your time or contribution can change the trajectory of a child's life today.</p>
+            <div class="hero-btns">
+                <a href="#" class="btn btn-primary">Become a Volunteer</a>
+                <a href="#" class="btn btn-outline">Partner With Us</a>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <span class="footer-logo">Rihlah Initiative Foundation</span>
+                    <p>Nairobi, Kenya</p>
+                    <p>Empowering children, transforming futures.</p>
+                </div>
+                <div>
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-phone"></i> 0713630552 / 0742271910</p>
+                    <p><i class="fas fa-envelope"></i> info@rihlahinitiative.org</p>
+                </div>
+                <div>
+                    <h4>Follow Our Journey</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Rihlah Initiative Foundation. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
